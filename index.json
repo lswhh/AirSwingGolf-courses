@@ -1,1 +1,14 @@
-{"courses": []}
+{
+ "courses": [
+  {
+   "id": "user-1796313046-4f9a",
+   "name": "달맞이 9홀",
+   "author": "AirSwing",
+   "holes": 9,
+   "par": 35,
+   "length": 2552,
+   "updated": "2026-12-03T15:51:12.519Z",
+   "owner": "410780e75b4d5a1030ed1d175f0a8b3c3878b09c94d0e8e5949791ce2b9ef765"
+  }
+ ]
+}
