@@ -1,0 +1,21 @@
+# 앱에서 들어온 신고(reports/ 아래의 새 파일)를 이슈로 만들어 저장소 주인에게 알린다
+name: report
+on:
+  push:
+    paths: ["reports/**"]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- reports/); do
+            gh issue create --title "코스 신고: $(basename "$f" .json)" --body "$(cat "$f")"
+          done
